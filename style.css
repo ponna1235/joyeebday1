@@ -1,0 +1,945 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap");
+
+:root {
+  --envelope-x: 300px;
+  --envelope-y: 200px;
+  --envelope-bg: Moccasin;
+  --envelope-shadow: Peru;
+  --letter-x: 250px;
+  --letter-y: calc(250px - 1rem - 10px);
+  --letter-bg: AntiqueWhite;
+  --letter-shadow: BurlyWood;
+  --letter-text: #180d07;
+  --letter-font: "Dancing Script", serif;
+  --letter-button-text: darkred;
+  --heart-bg: darkred;
+  --heart-text: white;
+}
+
+.envelope-note{
+  position: absolute;
+  bottom: 15px;
+  left: 70px;
+  z-index: 5;
+
+  font-family: var(--letter-font);
+  font-size: 1.2rem;
+  color: rgba(90, 20, 20, 0.85);
+
+  pointer-events: none;
+}
+
+.consent-text{
+  margin-top: 20px;
+  font-family: var(--letter-font);
+  font-size: 1.2rem;
+  color: darkred;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.consent-text:hover{
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+@media (min-width: 650px) {
+  :root {
+    --envelope-x: 600px;
+    --envelope-y: 400px;
+    --letter-x: 500px;
+    --letter-y: calc(400px - 1rem - 10px);
+  }
+}
+html {
+  font-size: 20px;
+}
+body {
+  background-color: darkred;
+}
+
+.cssletter {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  min-height: 100vh;
+  margin: 0;
+}
+
+body{
+  margin:0;
+  overflow-x:hidden;
+}
+
+.envelope {
+  position: relative;
+  width: var(--envelope-x);
+  height: var(--envelope-y);
+  background: var(--envelope-bg);
+  box-shadow: inset 0 0 30px -5px var(--envelope-shadow), 0 0 50vw 0 #540000;
+}
+
+.envelope::before {
+  content: "˚ʚ❤︎ɞ˚";
+  font-size: 5rem;
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: soft-light;
+}
+
+.envelope-flap {
+  width: 100%;
+  height: 71%;
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  overflow: hidden;
+  transition: 0.6s linear all;
+  transform-origin: top;
+  pointer-events: all;
+}
+
+.envelope-folds {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.envelope-flap::before,
+.envelope-left::before,
+.envelope-right::before,
+.envelope-bottom::before {
+  content: "";
+  transform: rotate(45deg);
+  background: var(--envelope-bg);
+  box-shadow: 0 0 30px -5px var(--envelope-shadow);
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  position: absolute;
+  top: 60%;
+}
+
+.envelope-flap::before {
+  border-radius: 5rem;
+  bottom: 30px;
+  border-radius: 5rem;
+  top: auto;
+}
+
+@media (min-width: 650px) {
+  .envelope-flap::before {
+    bottom: 100px;
+  }
+}
+
+.envelope-left::before {
+  top: 10%;
+  left: -65%;
+}
+
+.envelope-right::before {
+  top: 10%;
+  right: -65%;
+}
+
+.envelope-bottom::before {
+  top: 60%;
+  border-radius: 5rem;
+}
+
+.heart {
+  z-index: 4;
+  position: relative;
+  box-shadow: none;
+  border: none;
+  width: 70px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 60% 65%, var(--heart-bg) 64%, #0000 65%)
+      top left/50% 50%,
+    radial-gradient(circle at 40% 65%, var(--heart-bg) 64%, #0000 65%) top
+      right/50% 50%,
+    conic-gradient(from -45deg at 50% 85.5%, var(--heart-bg) 90deg, #0000 0)
+      bottom/100% 50%;
+  background-repeat: no-repeat;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+@media (min-width: 650px) {
+  .heart {
+    width: 150px;
+  }
+}
+
+.heart::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 70px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 60% 65%, #ffffff26 64%, #0000 65%) top
+      left/50% 50%,
+    radial-gradient(circle at 40% 65%, #ffffff26 64%, #0000 65%) top right/50%
+      50%,
+    conic-gradient(from -45deg at 50% 85.5%, #ffffff26 90deg, #0000 0)
+      bottom/100% 50%;
+  background-repeat: no-repeat;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: 0.3s ease all;
+  z-index: -1;
+}
+
+@media (min-width: 650px) {
+  .heart::before {
+    width: 150px;
+  }
+}
+
+.heart:hover,
+.heart:active,
+.heart:focus {
+  transform: translate(-50%, -50%);
+  background-color: transparent;
+  color: var(--heart-text);
+}
+
+.heart:hover::before,
+.heart:active::before,
+.heart:focus::before {
+  transform: translate(-50%, -50%) scale(0.8);
+}
+
+.heart-text {
+  transform: translateY(-10px);
+  display: block;
+  color: var(--heart-text);
+  font-size: 1.5rem;
+  font-family: var(--letter-font);
+}
+
+.envelope.active * {
+  pointer-events: none;
+}
+
+.envelope.active .envelope-flap {
+  transform: rotateX(-180deg) translateY(0);
+  perspective: 10px;
+}
+
+.envelope.active .envelope-flap::before {
+  box-shadow: inset 0 0 30px -5px var(--envelope-shadow);
+}
+
+.envelope.active .heart {
+  display: none;
+}
+
+.letter {
+  box-sizing: border-box;
+  font-family: var(--letter-font);
+  font-size: 1rem;
+  line-height: 1.1;
+  background-color: var(--letter-bg);
+  color: var(--letter-text);
+  width: var(--letter-x);
+  height: var(--letter-y);
+  user-select: none;
+  box-shadow: inset 0 0 20px -5px var(--letter-shadow);
+  padding: 3rem 1rem 1rem;
+  margin: 0;
+  cursor: grab;
+  position: absolute;
+  top: 1rem;
+  overflow: auto;
+  text-align: center;
+  border: 0;
+}
+
+.letter:active {
+  cursor: grabbing;
+}
+
+.letter.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.letter cite {
+  font-size: 1.25rem;
+  color: var(--letter-text);
+  margin-top: 1rem;
+}
+
+.letter cite::before {
+  content: none;
+}
+
+.letter:nth-child(even) {
+  transform: skew(-2deg) translateY(-4px);
+}
+
+.letter:nth-child(odd) {
+  transform: skew(2deg) translateY(4px);
+}
+
+@media (min-width: 650px) {
+  .letter {
+    font-size: 1.3rem;
+  }
+}
+
+.closeLetter {
+  font-size: 0 !important;
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+}
+
+.closeLetter::before {
+  content: "˚ʚ❤︎ɞ˚";
+  font-size: 1.5rem !important;
+  font-family: var(--letter-font);
+  color: var(--letter-button-text);
+  text-align: center;
+}
+
+.closeLetter:hover,
+.closeLetter:active,
+.closeLetter:focus {
+  background-color: transparent;
+  color: var(--letter-text);
+  transform: translateX(-50%);
+  padding: 0;
+  margin: 0;
+}
+
+.closeLetter:hover::before,
+.closeLetter:active::before,
+.closeLetter:focus::before {
+  content: "xXx";
+}
+
+/* Attribution */
+@import url("https://frills.dev/css/abstracts/_variables.css");
+@import url("https://frills.dev/css/components/_logo.css");
+
+:root {
+  --bodybg: darkred;
+}
+
+footer {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 10000000;
+}
+
+footer svg {
+  width: 100px;
+}
+
+
+/* ================= CONSENT PAGE ================= */
+
+#consentPage{
+  position: fixed;
+  inset: 0;
+  background: rgba(139, 0, 0, 0.92);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999999;
+
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+#consentPage.show{
+  display: flex;
+  opacity: 1;
+}
+
+.consent-box{
+  text-align: center;
+  animation: consentFade 1.5s ease;
+
+  width: 90%;
+  max-width: 1200px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-height: 600px;
+}
+
+.consent-box h1{
+  color: white;
+  font-family: var(--letter-font);
+  font-size: 3rem;
+  font-weight: normal;
+  line-height: 1.4;
+
+  margin-bottom: 90px;
+
+  max-width: 900px;
+}
+
+.consent-buttons{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 400px;
+
+  width: 100%;
+  margin-top: 20px;
+
+  min-height: 250px;
+}
+
+#yesBtn,
+#noBtn{
+  border: none;
+
+  width: 190px;
+  min-height: 80px;
+
+  padding: 18px 22px;
+
+  border-radius: 2px;
+
+  font-size: 1.3rem;
+  cursor: pointer;
+
+  transition: 0.4s ease;
+
+  font-family: var(--letter-font);
+
+  text-align: center;
+  line-height: 1.3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  word-break: break-word;
+}
+
+#yesBtn{
+  background: #7CFC98;
+  color: black;
+}
+
+#noBtn{
+  background: #FFD966;
+  color: black;
+
+  flex-shrink: 0;
+}
+
+#yesBtn:hover,
+#noBtn:hover{
+  transform: scale(1.08);
+}
+
+.fadeLetters{
+  animation: fadeAway 1.5s forwards;
+}
+
+@keyframes fadeAway{
+  from{
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to{
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes consentFade{
+  from{
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+
+
+
+/* HIDE celebration initially */
+
+.moon,
+#canvas,
+#sea,
+#beach,
+#people,
+.icons {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+/* ================= GIFT SECTION ================= */
+
+#giftSection{
+  position: fixed;
+  inset: 0;
+
+  overflow: hidden;
+
+  display: none;
+  opacity: 0;
+
+  transition: opacity 1.2s ease;
+
+  z-index: 9999;
+}
+
+#giftSection.show{
+  opacity: 1;
+}
+
+/* ================= FINAL GIFT BOX ================= */
+
+#merrywrap{
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+/* gift box */
+
+.giftbox{
+  position:absolute;
+
+  width:300px;
+  height:200px;
+
+  left:50%;
+  top:50%;
+
+  transform:translate(-50%, -50%);
+
+  z-index:10;
+
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* common */
+
+.giftbox > div{
+  position:absolute;
+  background:#34495e;
+}
+
+/* lid */
+
+.cover{
+  width:100%;
+  height:25%;
+
+  top:0;
+  left:0;
+
+  z-index:2;
+
+  transition:0.8s ease;
+}
+
+/* ribbon vertical */
+
+.cover:before,
+.box:before{
+  content:"";
+
+  position:absolute;
+
+  left:50%;
+  transform:translateX(-50%);
+
+  width:50px;
+
+  background:#fdc56d;
+}
+
+/* top ribbon */
+
+.cover:before{
+  height:100%;
+}
+
+/* ribbon bow */
+
+.cover > div{
+  position:absolute;
+
+  width:50px;
+  height:50px;
+
+  left:50%;
+  top:-50px;
+
+  transform:translateX(-50%);
+}
+
+.cover > div:before,
+.cover > div:after{
+  content:"";
+
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  border-radius:30px;
+
+  box-shadow: inset 0 0 0 15px #fdc56d;
+}
+
+.cover > div:before{
+  transform:translateX(-45%) skewY(40deg);
+}
+
+.cover > div:after{
+  transform:translateX(45%) skewY(-40deg);
+}
+
+/* bottom box */
+
+.box{
+  width:90%;
+  height:80%;
+
+  left:5%;
+  bottom:0;
+}
+
+.box:before{
+  height:100%;
+}
+
+.box:after{
+  content:"";
+
+  position:absolute;
+
+  width:100%;
+  height:30px;
+
+  background:rgba(0,0,0,0.2);
+}
+
+/* wobble animation */
+
+.step-1 .giftbox:hover{
+  animation:wobble 0.5s linear infinite;
+}
+
+.step-1 .giftbox:hover .cover{
+  animation:wobble 0.5s linear infinite 0.1s;
+}
+
+/* opening */
+
+.step-2 .cover{
+  animation:flyUp 1.5s ease forwards;
+}
+
+.step-2 .box{
+  animation:fadeBox 1.5s ease forwards;
+}
+
+/* animations */
+
+@keyframes wobble{
+
+  25%{
+    transform:translate(-50%, -50%) rotate(4deg);
+  }
+
+  75%{
+    transform:translate(-50%, -50%) rotate(-4deg);
+  }
+
+}
+
+@keyframes flyUp{
+
+  100%{
+    transform:
+      translateY(-700px)
+      rotate(25deg);
+
+    opacity:0;
+  }
+
+}
+
+@keyframes fadeBox{
+
+  100%{
+    opacity:0;
+    transform:scale(0.7);
+  }
+
+}
+
+.gift-text{
+  position:absolute;
+
+  left:50%;
+  top:65%;
+
+  transform:translateX(-50%);
+
+  text-align:center;
+
+  color:white;
+
+  font-family:var(--letter-font);
+
+  font-size:2rem;
+
+  line-height:1.4;
+
+  z-index:11;
+
+  pointer-events:none;
+
+  transition:1s ease;
+}
+
+.step-2 .gift-text{
+  opacity:0;
+
+  transform:
+    translateX(-50%)
+    translateY(20px);
+}
+
+.step-2{
+  background-image: url("bg.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transition: background 1.5s ease;
+}
+
+.step-2 > *{
+  position: relative;
+  z-index: 2;
+}
+
+.step-2::before{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: rgba(0,0,0,0.75);
+
+  z-index:0;
+}
+
+/* ================= FINAL MESSAGE ================= */
+
+#birthdayMessage{
+  position:absolute;
+
+  inset:0;
+
+  z-index:20;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+
+  padding-top:1vh;
+
+  pointer-events:none;
+}
+
+/* TITLE */
+
+.birthday-title{
+  font-family:var(--letter-font);
+
+  font-size:clamp(2.2rem, 5vw, 4.5rem);
+
+  color:white;
+
+  text-align:center;
+
+  opacity:0;
+
+  transform:translateY(40px);
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+/* title animation */
+
+.step-2 .birthday-title{
+  opacity:1;
+
+  transform:translateY(0);
+}
+
+/* MESSAGE CONTAINER */
+
+.message-lines{
+  margin-top:2px;
+
+  width:min(90%, 850px);
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+
+  gap:14px;
+}
+
+/* EACH LINE */
+
+.message-lines p{
+  margin:0;
+
+  font-family:"Cormorant Garamond", serif;
+
+  font-size:clamp(1rem, 2vw, 1.7rem);
+
+  line-height:1.5;
+
+  color:white;
+
+  text-align:center;
+
+  opacity:0;
+
+}
+
+.step-3 .message-lines p{
+  animation:fadeOnly 1.2s ease forwards;
+}
+
+/* LINE DELAYS */
+
+.message-lines p:nth-child(1){
+  animation-delay:1s;
+}
+
+.message-lines p:nth-child(2){
+  animation-delay:3s;
+}
+
+.message-lines p:nth-child(3){
+  animation-delay:5s;
+}
+
+.message-lines p:nth-child(4){
+  animation-delay:7s;
+}
+
+.message-lines p:nth-child(5){
+  animation-delay:9s;
+}
+
+.message-lines p:nth-child(6){
+  animation-delay:11s;
+}
+
+.message-lines p:nth-child(7){
+  animation-delay:13s;
+}
+
+.message-lines p:nth-child(8){
+  animation-delay:15s;
+}
+
+.message-lines p:nth-child(9){
+  animation-delay:17s;
+}
+
+/* SIMPLE FADE */
+
+@keyframes fadeOnly{
+
+  to{
+    opacity:1;
+  }
+
+}
+
+html, body{
+  width: 100%;
+  overflow-x: hidden;
+}
